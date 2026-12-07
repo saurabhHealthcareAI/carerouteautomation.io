@@ -40,7 +40,7 @@
   "@graph": [
     {
       "@type": ["Organization", "ProfessionalService"],
-      "@id": "#org",
+      "@id": "https://carerouteautomation.io/#org",
       "name": "CareRoute Automation",
       "slogan": "Automate the admin. Elevate the care.",
       "description": "Healthcare workflow and AI automation for clinics, hospitals, diagnostic labs, pharmacies, telehealth teams and medical billing companies.",
@@ -52,18 +52,27 @@
       "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "carerouteautomation@gmail.com", "telephone": "+91-9889867096", "availableLanguage": ["English", "Hindi"] },
       "areaServed": "Worldwide",
       "address": { "@type": "PostalAddress", "addressLocality": "Mohali", "addressRegion": "Punjab", "addressCountry": "IN" },
-      "founder": { "@id": "#founder" },
+      "founder": { "@id": "https://carerouteautomation.io/#founder" },
       "sameAs": ["https://www.linkedin.com/company/carerouteautomation", "https://github.com/saurabhHealthcareAI/carerouteautomation.io"]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://carerouteautomation.io/#website",
+      "url": "https://carerouteautomation.io/",
+      "name": "CareRoute Automation",
+      "alternateName": ["CareRoute Automation Services", "carerouteautomation.io"],
+      "inLanguage": "en",
+      "publisher": { "@id": "https://carerouteautomation.io/#org" }
+    },
+    {
       "@type": "Person",
-      "@id": "#founder",
+      "@id": "https://carerouteautomation.io/#founder",
       "name": "Saurabh Dubey",
       "jobTitle": "Founder & CEO, CareRoute Automation",
       "description": "Healthcare AI Educator, Digital Healthcare Leadership and Consultant. Former Medical Coder at Knack RCM.",
       "email": "saurabh.futurehealth@gmail.com",
       "image": "https://carerouteautomation.io/saurabh-dubey.webp",
-      "worksFor": { "@id": "#org" },
+      "worksFor": { "@id": "https://carerouteautomation.io/#org" },
       "sameAs": ["https://www.linkedin.com/in/saurabhdubey890"]
     },
     {
@@ -1173,6 +1182,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
           <li><a href="/faq.html">FAQ</a></li>
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="/app/">Android app</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
         </ul>
       </div>
       <div>
