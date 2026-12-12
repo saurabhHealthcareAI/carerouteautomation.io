@@ -1,0 +1,18 @@
+# CareRoute Automation
+
+> CareRoute Automation builds healthcare workflow and AI automation for clinics, hospitals, diagnostic labs, pharmacies, telehealth teams and medical billing companies. Slogan: "Automate the admin. Elevate the care." Based in Mohali, Punjab, India; serves clients worldwide.
+
+CareRoute Automation designs HIPAA-aware and GDPR-aware workflows: it collects only the data a process needs.
+
+## Services
+
+- [Services](https://carerouteautomation.io/services.html): Free Automation Audit, Booking and WhatsApp Reminders, Digital Patient Intake, AI Receptionist and 24/7 Chat, Billing Claims and Insurance, EHR and System Integrations, Follow-up and Patient Recall, Live Dashboards and Reports, Insurance Eligibility and Prior Authorization, Lab and Report Delivery, Lead Generation and CRM, Reviews and Reputation, Staff Operations and HR Workflows.
+- [Industries](https://carerouteautomation.io/industries.html): who the services are built for.
+- [About](https://carerouteautomation.io/about.html): the company and its founder, Saurabh Dubey.
+- [FAQ](https://carerouteautomation.io/faq.html): common questions about scope, data handling and onboarding.
+- [Contact](https://carerouteautomation.io/contact.html): contact form and email, carerouteautomation@gmail.com.
+
+## Optional
+
+- [Privacy policy](https://carerouteautomation.io/privacy.html)
+- [Sitemap](https://carerouteautomation.io/sitemap.xml)
