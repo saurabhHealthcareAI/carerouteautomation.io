@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>CareRoute Automation | Healthcare Workflow & AI Automation</title>
+<meta name="description" content="CareRoute Automation builds AI and workflow automation for clinics, hospitals, labs and billing teams. Less paperwork. More patient care.">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CareRoute Automation: Healthcare Workflow & AI Automation">
+<meta property="og:description" content="Automate the admin. Elevate the care. AI receptionists, reminders, intake, billing and EHR integrations for healthcare teams.">
+<meta property="og:url" content="https://carerouteautomation.io/">
+<meta property="og:image" content="https://carerouteautomation.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://carerouteautomation.io/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+:root{--navy:#0B1F3A;--navy2:#12305a;--teal:#0FB5A6;--teal2:#5CF0E0;--amber:#FFB547;--fg:#F2FBFA;--muted:#AFC3D6;--line:rgba(242,251,250,.14);--card:rgba(255,255,255,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--fg);font-family:Inter,'Segoe UI',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--teal2);text-decoration:none}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.eyebrow{color:var(--teal2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;margin:0 0 12px}
+.grad{background:linear-gradient(100deg,var(--teal2),var(--teal) 40%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem/1 'Plus Jakarta Sans',sans-serif;color:var(--fg)}
+.brand span{color:var(--teal)}
+nav.main{margin-left:auto;display:flex;gap:2px}
+nav.main a{color:var(--muted);font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:10px;transition:.2s}
+nav.main a:hover{color:var(--fg);background:rgba(15,181,166,.15)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;transition:transform .2s,box-shadow .2s,background .2s;border:1.5px solid transparent;cursor:pointer;font-size:1rem}
+.btn-primary{background:linear-gradient(120deg,var(--teal2),var(--teal));color:#042d2a;box-shadow:0 10px 30px -10px rgba(15,181,166,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(15,181,166,.85)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal2)}
+.btn-sm{padding:10px 18px;font-size:.9rem}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px 12px;margin-left:auto;cursor:pointer}
+/* hero */
+.hero{position:relative;padding:86px 0 70px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite}
+.blob.a{width:460px;height:460px;background:#0FB5A6;top:-120px;left:-120px}
+.blob.b{width:380px;height:380px;background:#FFB547;opacity:.22;top:40px;right:-100px;animation-delay:-5s}
+.blob.c{width:300px;height:300px;background:#3b82f6;opacity:.25;bottom:-120px;left:40%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-24px)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+h1.hero-title{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800;margin-bottom:20px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:560px;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.trust li{font-size:.86rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card)}
+.trust li::before{content:"\2713\00a0";color:var(--teal2);font-weight:800}
+/* route card */
+.route-card{position:relative;background:linear-gradient(160deg,rgba(18,48,90,.9),rgba(11,31,58,.95));border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.route-card h3{font-size:1.05rem;margin-bottom:4px}
+.route-card .ok{display:inline-block;margin:6px 0 18px;font-size:.82rem;color:#04261f;background:var(--teal2);border-radius:999px;padding:4px 12px;font-weight:700}
+.steps{position:relative;display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.steps li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);opacity:.35;transform:translateX(-6px);animation:step 9s infinite}
+.steps li i{width:26px;height:26px;border-radius:50%;background:var(--navy2);display:grid;place-items:center;font-style:normal;font-size:.78rem;font-weight:800;color:var(--teal2);flex:none}
+.steps li b{font-weight:700}
+.steps li:nth-child(1){animation-delay:0s}.steps li:nth-child(2){animation-delay:1s}.steps li:nth-child(3){animation-delay:2s}.steps li:nth-child(4){animation-delay:3s}.steps li:nth-child(5){animation-delay:4s}.steps li:nth-child(6){animation-delay:5s}.steps li:nth-child(7){animation-delay:6s}.steps li:nth-child(8){animation-delay:7s}
+@keyframes step{0%,100%{opacity:.35;transform:translateX(-6px)}6%,30%{opacity:1;transform:translateX(0);border-color:rgba(92,240,224,.6);background:rgba(15,181,166,.14)}40%{opacity:.35;transform:none}}
+.route-card p{margin:16px 0 0;color:var(--muted);font-size:.92rem}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.stat{padding:30px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font:800 2.4rem/1 'Plus Jakarta Sans',sans-serif;background:linear-gradient(120deg,#fff,var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
+/* sections */
+section.block{padding:96px 0;position:relative}
+.head{max-width:720px;margin-bottom:46px}
+.head h2{font-size:clamp(1.9rem,3.8vw,2.9rem);margin-bottom:14px}
+.head p{color:var(--muted);margin:0;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* problem */
+.problems{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s,border-color .25s}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(255,181,71,.5)}
+.pcard .n{font:800 .8rem 'Plus Jakarta Sans';color:var(--amber);letter-spacing:.12em}
+.pcard h3{font-size:1.12rem;margin:10px 0 8px}
+.pcard p{margin:0;color:var(--muted);font-size:.95rem}
+.callout{margin-top:34px;font-size:1.25rem;font-weight:700;font-family:'Plus Jakarta Sans';color:var(--fg)}
+/* why */
+.why{background:linear-gradient(180deg,transparent,rgba(15,181,166,.07),transparent)}
+.equation{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.4fr;align-items:center;gap:14px;margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.eq h3{font-size:2rem;margin-bottom:8px}
+.eq p{margin:0;color:var(--muted)}
+.op{font:800 2rem 'Plus Jakarta Sans';color:var(--teal)}
+.result{background:linear-gradient(120deg,rgba(15,181,166,.25),rgba(255,181,71,.15));border:1px solid rgba(92,240,224,.4);border-radius:20px;padding:26px;font-weight:700;font-family:'Plus Jakarta Sans';font-size:1.2rem}
+.quote{margin-top:30px;font-size:1.08rem;color:var(--muted);max-width:760px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:22px;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(92,240,224,.18),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:rgba(92,240,224,.5);box-shadow:0 24px 50px -24px rgba(15,181,166,.5)}
+.card:hover::after{opacity:1}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card .lede{color:var(--muted);margin:0 0 14px;font-size:.96rem}
+.card ul{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:.9rem}
+.card li{margin:4px 0}
+.more{text-align:center;margin-top:40px}
+/* before after */
+.ba-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.switch{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:18px}
+.switch button{background:none;border:0;color:var(--muted);font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:inherit}
+.switch button.on{background:linear-gradient(120deg,var(--teal2),var(--teal));color:#042d2a}
+.day{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.day li{position:relative;padding:0 0 22px 24px}
+.day li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--teal)}
+.day time{font:800 .9rem 'Plus Jakarta Sans';color:var(--amber)}
+.day p{margin:4px 0 0;color:var(--muted)}
+.day p.after{display:none;color:var(--fg)}
+.day.on p.before{display:none}
+.day.on p.after{display:block}
+.bar-meter{margin-top:10px;font-size:.95rem;color:var(--muted)}
+/* steps */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.jstep{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px}
+.jstep .tag{font:800 .75rem 'Plus Jakarta Sans';color:var(--teal2);letter-spacing:.14em}
+.jstep h3{font-size:1.3rem;margin:10px 0 10px}
+.jstep p{margin:0;color:var(--muted);font-size:.95rem}
+.jstep .ico{position:absolute;top:22px;right:22px;font:800 2.2rem 'Plus Jakarta Sans';color:rgba(255,255,255,.06)}
+.note{margin-top:26px;color:var(--muted);font-size:.95rem}
+/* roi */
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:34px;background:linear-gradient(160deg,rgba(18,48,90,.7),rgba(11,31,58,.9));border:1px solid var(--line);border-radius:28px;padding:36px}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:600;color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.field output{color:var(--fg);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.cur{display:inline-flex;gap:6px;margin-bottom:22px}
+.cur button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+.cur button.on{color:#042d2a;background:var(--teal2);border-color:transparent}
+.out{display:grid;gap:14px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:20px}
+.kpi strong{display:block;font:800 2.2rem 'Plus Jakarta Sans';background:linear-gradient(120deg,#fff,var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{color:var(--muted);font-size:.93rem}
+.method{font-size:.85rem;color:var(--muted);margin-top:8px}
+.method summary{cursor:pointer;color:var(--teal2);font-weight:700}
+.method ul{padding-left:18px}
+/* quiz */
+.quiz{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px}
+.quiz .q{display:none}
+.quiz .q.on{display:block}
+.quiz h3{font-size:1.6rem;margin:6px 0 22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--fg);padding:16px;border-radius:16px;text-align:left;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s}
+.opts button:hover{border-color:var(--teal2);background:rgba(15,181,166,.12)}
+.progress{height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--amber));transition:width .4s}
+.result-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.result-list li{background:rgba(15,181,166,.1);border:1px solid rgba(92,240,224,.3);border-radius:14px;padding:14px 16px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;color:var(--muted);transition:.2s}
+.chips span:hover{color:var(--fg);border-color:var(--teal)}
+.marquee{overflow:hidden;margin-top:26px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee div{display:flex;gap:12px;width:max-content;animation:scroll 28s linear infinite}
+.marquee span{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--muted);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* security */
+.sec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sec .card h3{font-size:1.1rem}
+.sec .card p{margin:0;color:var(--muted);font-size:.95rem}
+.disclaimer{margin-top:24px;font-size:.88rem;color:var(--muted)}
+/* founder */
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.avatar{aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,var(--navy2),#0a1a33);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:30px}
+.avatar b{font:800 2rem 'Plus Jakarta Sans';display:block}
+.avatar span{color:var(--muted)}
+.founder blockquote{margin:0 0 18px;font:700 1.9rem/1.2 'Plus Jakarta Sans';letter-spacing:-.02em}
+.founder p{color:var(--muted)}
+.founder ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.founder ul li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;color:var(--muted)}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.story{background:var(--card);border:1px dashed rgba(242,251,250,.25);border-radius:22px;padding:28px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.story p{margin:0;color:var(--muted);font-style:italic}
+.story small{color:var(--teal2);font-weight:700;margin-top:18px}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+details.q-item{border-bottom:1px solid var(--line);padding:20px 4px}
+details.q-item summary{cursor:pointer;font:700 1.1rem 'Plus Jakarta Sans';list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.q-item summary::after{content:"+";color:var(--teal2);font-size:1.6rem;line-height:1}
+details.q-item[open] summary::after{content:"\2212"}
+details.q-item p{color:var(--muted);margin:12px 0 0}
+/* final cta */
+.final{position:relative;text-align:center;padding:110px 0;overflow:hidden}
+.final h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:820px;margin:0 auto 18px}
+.final p{color:var(--muted);max-width:620px;margin:0 auto 30px;font-size:1.08rem}
+.final .ctas{justify-content:center}
+.contact-line{margin-top:26px;color:var(--muted)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 30px;color:var(--muted);font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:var(--fg);font:700 .95rem 'Plus Jakarta Sans';margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:8px 0}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--teal2)}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem}
+/* floating + demo */
+.float-cta{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.float-cta .btn{box-shadow:0 14px 36px -12px rgba(0,0,0,.6)}
+.demo{position:fixed;inset:0;background:rgba(3,10,20,.7);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.demo.open{display:flex}
+.demo-box{width:min(420px,100%);background:var(--navy2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+.demo-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.demo-head b{font-family:'Plus Jakarta Sans'}
+.demo-head span{font-size:.72rem;background:var(--amber);color:#2b1a00;border-radius:999px;padding:3px 9px;font-weight:800;margin-left:8px}
+.demo-body{padding:18px;min-height:260px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.95rem;animation:pop .35s ease}
+.msg.bot{background:rgba(255,255,255,.07);align-self:flex-start}
+.msg.me{background:linear-gradient(120deg,var(--teal2),var(--teal));color:#042d2a;align-self:flex-end;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.demo-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.demo-foot button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit}
+/* responsive */
+@media (max-width:980px){
+ .hero-grid,.ba-wrap,.founder,.roi{grid-template-columns:1fr}
+ .problems,.journey{grid-template-columns:1fr 1fr}
+ .svc,.sec,.stories{grid-template-columns:1fr 1fr}
+ .equation{grid-template-columns:1fr;}
+ .op{display:none}
+ .foot{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:760px){
+ nav.main{display:none}
+ .menu-btn{display:block}
+ nav.main.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--navy);padding:12px 22px;border-bottom:1px solid var(--line)}
+ .bar .btn{display:none}
+ .problems,.journey,.svc,.sec,.stories,.opts{grid-template-columns:1fr}
+ .hero{padding-top:50px}
+ section.block{padding:70px 0}
+ .roi{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="CareRoute Automation home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#12305a"/><path d="M6 23h7l3-8 4.5 14 3-9H34" fill="none" stroke="#0FB5A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20" r="2.6" fill="#F2FBFA"/></svg><div>Care<span>Route</span> Automation</div></a>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <a href="/services.html">Services</a>
+      <a href="/industries.html">Industries</a>
+      <a href="#how">How it works</a>
+      <a href="#roi">ROI calculator</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/app/">Android app</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Book a Free Consultation</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Healthcare workflow &amp; AI automation</p>
+      <h1 class="hero-title">Automate the admin.<br><span class="grad">Elevate the care.</span></h1>
+      <p class="lead">CareRoute Automation builds AI and workflow automation for clinics, hospitals, labs and billing teams. We map the route each patient and task takes through your practice, then automate the repetitive steps.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Book Free Automation Audit</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="trust">
+        <li>HIPAA-aware workflows</li>
+        <li>GDPR-aware by design</li>
+        <li>Built by a healthcare insider</li>
+        <li>No technical staff needed</li>
+      </ul>
+    </div>
+    <div class="route-card" aria-label="Live care route animation">
+      <h3>A patient's care route, automated</h3>
+      <span class="ok">Digital check-in complete ✓</span>
+      <ol class="steps">
+        <li><i>1</i><b>Enquiry</b></li>
+        <li><i>2</i><b>Booking</b></li>
+        <li><i>3</i><b>Reminder</b></li>
+        <li><i>4</i><b>Check-in</b></li>
+        <li><i>5</i><b>Visit</b></li>
+        <li><i>6</i><b>Billing</b></li>
+        <li><i>7</i><b>Follow-up</b></li>
+        <li><i>8</i><b>Review</b></li>
+      </ol>
+      <p>Each step runs on its own. Your team only steps in when a person is needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" role="region" aria-label="CareRoute at a glance">
+  <div class="stat reveal"><strong>12</strong><span>automation services for healthcare</span></div>
+  <div class="stat reveal"><strong>24/7</strong><span>AI assistant for patient queries, where you switch it on</span></div>
+  <div class="stat reveal"><strong>8</strong><span>steps of the care route we automate</span></div>
+  <div class="stat reveal"><strong>2–4</strong><span>weeks to a first live workflow (typical, not a guarantee)</span></div>
+</div>
+
+<!-- PROBLEM -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">The problem</p>
+      <h2>Your team didn't go into healthcare to do data entry.</h2>
+      <p>Yet most clinics lose hours every day to work a system could do. Patients feel it in waiting times.</p>
+    </div>
+    <div class="problems">
+      <article class="pcard reveal"><div class="n">01</div><h3>Phones that never stop</h3><p>Your front desk answers the same questions all day, while patients at the counter wait.</p></article>
+      <article class="pcard reveal"><div class="n">02</div><h3>Empty slots from no-shows</h3><p>Forgotten appointments cost revenue and push other patients further down the waitlist.</p></article>
+      <article class="pcard reveal"><div class="n">03</div><h3>Slow insurance and denied claims</h3><p>Eligibility checks, prior authorisations and denial follow-ups hold up payments for weeks.</p></article>
+      <article class="pcard reveal"><div class="n">04</div><h3>The same data, typed three times</h3><p>Patient details copied between forms, EHR, billing and spreadsheets. Leads go cold. Reports never get made.</p></article>
+    </div>
+    <p class="callout reveal">Sound familiar? <span class="grad">There is a simpler route.</span></p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="block why" id="why">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Why "CareRoute"?</p>
+      <h2>Two words. One promise.</h2>
+      <p>We automatically route every patient, task and piece of data to the right place, at the right time, so healthcare teams spend their time on care, not admin.</p>
+    </div>
+    <div class="equation reveal">
+      <div class="eq"><h3>Care</h3><p>Everything a healthcare business exists to deliver: patients, compassion, outcomes.</p></div>
+      <div class="op">+</div>
+      <div class="eq"><h3>Route</h3><p>The path every patient, appointment, claim, message, report and task takes through your clinic or hospital.</p></div>
+      <div class="op">+</div>
+      <div class="eq"><h3>Automation</h3><p>The repetitive steps on that path, handled by workflows that your team can trust and review.</p></div>
+      <div class="op">=</div>
+      <div class="result">less paperwork, more patient care.</div>
+    </div>
+    <p class="reveal" style="margin-top:28px"><a class="btn btn-ghost btn-sm" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Map my care route</a></p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Every patient, on the right route</p>
+      <h2>Twelve ways we give your team time back</h2>
+      <p>Start with the one that hurts most. Each service works on its own and connects to the others as you grow.</p>
+    </div>
+    <div class="svc">
+      <article class="card reveal"><h3>AI Patient Intake &amp; Digital Forms</h3><p class="lede">Patients fill forms before they arrive. Answers land in your EHR on their own.</p><ul><li>Mobile-friendly pre-visit forms sent automatically</li><li>Auto-filled into your EHR or practice software</li><li>Consent and history captured, no retyping</li></ul></article>
+      <article class="card reveal"><h3>Smart Scheduling &amp; Reminders</h3><p class="lede">Fewer no-shows with reminders patients actually read.</p><ul><li>Online and WhatsApp booking into your calendar</li><li>SMS, WhatsApp and email reminders on a schedule</li><li>Cancelled slots offered to the waitlist</li></ul></article>
+      <article class="card reveal"><h3>AI Voice Receptionist &amp; 24/7 Chat</h3><p class="lede">Every call and message answered, day or night.</p><ul><li>Answers FAQs on timings, fees and directions</li><li>Books, reschedules and confirms visits</li><li>Hands complex cases to your staff with full context</li></ul></article>
+      <article class="card reveal"><h3>Insurance Eligibility &amp; Prior Auth</h3><p class="lede">Know coverage before the patient walks in.</p><ul><li>Eligibility checked automatically before visits</li><li>Prior authorisation requests prepared and tracked</li><li>Missing details flagged early to your team</li></ul></article>
+      <article class="card reveal"><h3>Medical Billing &amp; Revenue Cycle</h3><p class="lede">Cleaner claims, faster payments, no forgotten denials.</p><ul><li>Claims scrubbed for common errors before submission</li><li>Denials turned into follow-up tasks instantly</li><li>Payment status tracked in one place</li></ul></article>
+      <article class="card reveal"><h3>EHR / EMR &amp; System Integrations</h3><p class="lede">Your tools finally talk to each other.</p><ul><li>Connect EHR, CRM, labs, billing and spreadsheets</li><li>Built with n8n, Zapier, Make or direct APIs</li><li>One source of truth, no double entry</li></ul></article>
+      <article class="card reveal"><h3>Lab &amp; Report Delivery</h3><p class="lede">Results reach the right doctor and patient, securely and fast.</p><ul><li>Reports routed to the ordering doctor automatically</li><li>Patients notified when results are ready</li><li>Critical values escalated to staff</li></ul></article>
+      <article class="card reveal"><h3>Follow-up, Recall &amp; Retention</h3><p class="lede">Patients come back when they should.</p><ul><li>Post-visit care instructions sent automatically</li><li>Recall reminders for check-ups and refills</li><li>Re-engagement journeys for lapsed patients</li></ul></article>
+      <article class="card reveal"><h3>Lead Generation &amp; CRM Automation</h3><p class="lede">Every enquiry captured, answered and followed up.</p><ul><li>Website, ads and WhatsApp leads in one CRM</li><li>Instant first reply, then timed follow-ups</li><li>See which channels bring real patients</li></ul></article>
+      <article class="card reveal"><h3>Reviews &amp; Reputation</h3><p class="lede">More happy patients say so online.</p><ul><li>Review requests sent at the right moment</li><li>Unhappy feedback routed privately to you first</li><li>Review alerts and response reminders</li></ul></article>
+      <article class="card reveal"><h3>Staff Ops &amp; HR Workflows</h3><p class="lede">Less admin for the people running your clinic.</p><ul><li>New-hire onboarding checklists and documents</li><li>Shift rosters and leave requests</li><li>Licence and credential renewal reminders</li></ul></article>
+      <article class="card reveal"><h3>Real-time Dashboards &amp; Reporting</h3><p class="lede">Today's numbers without opening a spreadsheet.</p><ul><li>Bookings, no-shows, revenue and leads live</li><li>Daily summary sent to the owner automatically</li><li>Spot problems before they grow</li></ul></article>
+    </div>
+    <div class="more reveal"><a class="btn btn-ghost" href="/services.html">See all services in detail</a></div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="block" id="before-after">
+  <div class="wrap ba-wrap">
+    <div class="reveal">
+      <p class="eyebrow">A clinic's day</p>
+      <h2 style="font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:14px">Before and after CareRoute</h2>
+      <p style="color:var(--muted)">Flip the switch to see the same day with the admin handled automatically.</p>
+      <div class="switch" role="group" aria-label="Before or after">
+        <button id="bBefore" class="on" type="button">Before CareRoute</button>
+        <button id="bAfter" type="button">After CareRoute</button>
+      </div>
+      <p class="bar-meter" id="meter">Front desk time on manual admin: about 3 hrs of data entry a day</p>
+    </div>
+    <ol class="day" id="day" style="padding-left:0">
+      <li><time>08:30</time><p class="before">Phones ring. Staff book appointments by hand into a register.</p><p class="after">Patients book online or on WhatsApp. Slots fill the calendar automatically.</p></li>
+      <li><time>09:15</time><p class="before">Patients fill paper forms at the desk. Staff retype them into the EHR.</p><p class="after">Digital intake arrives before the visit and lands in the EHR on its own.</p></li>
+      <li><time>11:00</time><p class="before">Someone calls insurers to check eligibility, on hold for 20 minutes.</p><p class="after">Eligibility is checked automatically the day before. Issues are flagged early.</p></li>
+      <li><time>14:00</time><p class="before">Two no-shows. Nobody had time to send reminders.</p><p class="after">Reminders went out by WhatsApp and SMS. Cancelled slots offered to the waitlist.</p></li>
+      <li><time>16:30</time><p class="before">Claims pile up. A denied one from last month is still unanswered.</p><p class="after">Claims are checked before submission. Denials create a follow-up task instantly.</p></li>
+      <li><time>18:00</time><p class="before">The owner asks for today's numbers. Someone opens three spreadsheets.</p><p class="after">A live dashboard shows bookings, revenue and follow-ups. Done automatically.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">How we work</p>
+      <h2>Four steps from chaos to a clear route</h2>
+      <p>You keep running your practice. We do the mapping, building and testing around you.</p>
+    </div>
+    <div class="journey">
+      <article class="jstep reveal"><span class="ico">01</span><div class="tag">STEP 1</div><h3>Discover</h3><p>A free audit call. We learn how your clinic runs today and where time and revenue leak.</p></article>
+      <article class="jstep reveal"><span class="ico">02</span><div class="tag">STEP 2</div><h3>Map the Route</h3><p>We draw your patient and task journey step by step and pick the automations with the biggest payoff.</p></article>
+      <article class="jstep reveal"><span class="ico">03</span><div class="tag">STEP 3</div><h3>Automate</h3><p>We build, connect and test the workflows with your real tools, then train your team to use them.</p></article>
+      <article class="jstep reveal"><span class="ico">04</span><div class="tag">STEP 4</div><h3>Optimize</h3><p>We monitor results, fix what slows down and add the next workflow when you're ready.</p></article>
+    </div>
+    <p class="note reveal">Typical timeline for a first workflow: 2–4 weeks. This is not a guarantee. Larger EHR or billing integrations can take longer, and we agree dates after the audit.</p>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="block" id="roi">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">ROI calculator</p>
+      <h2>Give your staff their hours back</h2>
+      <p>Move the sliders to match your practice. You'll see a conservative estimate of what automation could free up each month.</p>
+    </div>
+    <div class="roi reveal">
+      <div>
+        <div class="cur" role="group" aria-label="Currency">
+          <button id="curInr" class="on" type="button">₹ INR</button>
+          <button id="curUsd" type="button">$ USD</button>
+        </div>
+        <div class="field"><label for="pts">Patients per day <output id="ptsO">40</output></label><input id="pts" type="range" min="5" max="200" value="40"></div>
+        <div class="field"><label for="stf">Staff working on admin <output id="stfO">2</output></label><input id="stf" type="range" min="1" max="20" value="2"></div>
+        <div class="field"><label for="nos">No-show rate <output id="nosO">15%</output></label><input id="nos" type="range" min="0" max="40" value="15"></div>
+        <div class="field"><label for="val">Average visit value <output id="valO">₹800</output></label><input id="val" type="range" min="200" max="5000" step="50" value="800"></div>
+      </div>
+      <div class="out">
+        <div class="kpi"><strong id="hrs">64 hrs</strong><span>staff hours given back, estimated every month</span></div>
+        <div class="kpi"><strong id="rev">₹34,560</strong><span>revenue recovered from fewer no-shows</span></div>
+        <div class="kpi"><strong id="cost">₹12,800</strong><span>admin cost saved</span></div>
+        <details class="method">
+          <summary>How we calculate this</summary>
+          <ul>
+            <li>24 working days a month.</li>
+            <li>Hours saved: 4 minutes of admin saved per patient, capped at 40% of your admin staff's time (8-hour days).</li>
+            <li>No-shows: automated reminders prevent 30% of your current no-shows; each recovered visit is worth your average visit value.</li>
+            <li>Admin cost: hours saved × ₹200 per staff hour (USD uses the same figure converted at a fixed rate of 1 USD = ₹83 for display).</li>
+            <li>These are estimates for planning, not a guarantee. Your audit gives real numbers.</li>
+          </ul>
+        </details>
+        <a class="btn btn-primary" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Get your personalised automation plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <p class="eyebrow">Find your automation</p>
+      <h2>Three questions. Your top three automations.</h2>
+      <p>Takes about 30 seconds. No email needed.</p>
+    </div>
+    <div class="quiz reveal" id="quizBox">
+      <div class="progress"><i id="qbar"></i></div>
+      <p class="eyebrow" id="qcount">Question 1 of 3</p>
+      <div class="q on" data-q="0"><h3>What kind of practice do you run?</h3><div class="opts">
+        <button type="button" data-a="clinic">Clinic or practice</button>
+        <button type="button" data-a="hospital">Hospital</button>
+        <button type="button" data-a="lab">Diagnostic lab</button>
+        <button type="button" data-a="dental">Dental or specialty</button>
+        <button type="button" data-a="telehealth">Telehealth</button>
+        <button type="button" data-a="pharmacy">Pharmacy</button>
+        <button type="button" data-a="billing">Billing company</button>
+      </div></div>
+      <div class="q" data-q="1"><h3>What eats the most time each day?</h3><div class="opts">
+        <button type="button" data-a="phones">Phones and walk-in questions</button>
+        <button type="button" data-a="noshow">Missed or cancelled visits</button>
+        <button type="button" data-a="insurance">Insurance and claims</button>
+        <button type="button" data-a="data">Re-typing patient data</button>
+      </div></div>
+      <div class="q" data-q="2"><h3>How many people handle admin today?</h3><div class="opts">
+        <button type="button" data-a="one">1 to 2 people</button>
+        <button type="button" data-a="few">3 to 5 people</button>
+        <button type="button" data-a="many">6 or more people</button>
+        <button type="button" data-a="none">Just me, the owner</button>
+      </div></div>
+      <div id="qresult" style="display:none">
+        <p class="eyebrow">Your top three</p>
+        <ul class="result-list" id="qlist"></ul>
+        <p style="margin:18px 0 0"><a class="btn btn-primary btn-sm" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Talk through my top three</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO / TOOLS -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Who we serve</p>
+      <h2>Built for every kind of care team</h2>
+    </div>
+    <div class="chips reveal">
+      <span>Clinics &amp; practices</span><span>Hospitals</span><span>Diagnostic labs</span><span>Dental &amp; specialty</span><span>Telehealth startups</span><span>Pharmacies</span><span>Medical billing companies</span>
+    </div>
+    <p class="reveal" style="margin-top:14px"><a href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Not listed? Ask us</a></p>
+    <p class="eyebrow" style="margin-top:44px">Works with the tools you already use</p>
+    <div class="marquee" aria-label="Tools we work with"><div>
+      <span>EHR / EMR</span><span>Practice management</span><span>WhatsApp</span><span>SMS &amp; Email</span><span>Google Workspace</span><span>Zapier</span><span>n8n</span><span>Make</span><span>CRM</span><span>Calendars</span><span>Payment gateways</span><span>Custom APIs</span>
+      <span>EHR / EMR</span><span>Practice management</span><span>WhatsApp</span><span>SMS &amp; Email</span><span>Google Workspace</span><span>Zapier</span><span>n8n</span><span>Make</span><span>CRM</span><span>Calendars</span><span>Payment gateways</span><span>Custom APIs</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Security &amp; compliance</p>
+      <h2>Privacy-first by design</h2>
+      <p>Patient trust is the job. Every workflow we build follows HIPAA-aware and GDPR-aware practices from the first draft.</p>
+    </div>
+    <div class="sec">
+      <div class="card reveal"><h3>Data minimisation</h3><p>Each workflow touches only the data it needs, and nothing more is stored.</p></div>
+      <div class="card reveal"><h3>Encryption in transit</h3><p>Data moving between your systems travels over encrypted connections.</p></div>
+      <div class="card reveal"><h3>Role-based access</h3><p>Staff see what their role needs. Admin access stays with the people you choose.</p></div>
+      <div class="card reveal"><h3>Audit trails</h3><p>Automated actions are logged so you can see what happened, when and why.</p></div>
+      <div class="card reveal"><h3>NDAs &amp; BAAs</h3><p>We sign NDAs, and Business Associate Agreements where your regulations require them.</p></div>
+      <div class="card reveal"><h3>Human in the loop</h3><p>Clinical decisions stay with clinicians. Automation handles admin, never diagnosis.</p></div>
+    </div>
+    <p class="disclaimer reveal">HIPAA-aware and GDPR-aware describe how we design workflows. CareRoute Automation does not claim to be HIPAA-compliant or GDPR-compliant, or to be certified.</p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="block" id="founder">
+  <div class="wrap founder">
+    <div class="avatar reveal" role="img" aria-label="Saurabh Dubey, founder of CareRoute Automation"><div><b>Saurabh Dubey</b><span>Founder &amp; CEO · Mohali, Chandigarh</span></div></div>
+    <div class="reveal">
+      <p class="eyebrow">A note from the founder</p>
+      <blockquote>"I've seen the admin from the inside."</blockquote>
+      <p>Before CareRoute Automation, I spent three years in the pharmaceutical and healthcare field, and I have worked as an ex-medical coder. I started CareRoute Automation to fix the route that slows healthcare teams down.</p>
+      <p>I also teach healthcare teams how to use AI responsibly. If your team is buried in admin, let's talk. I'll look at your workflow personally and show you where the time goes.</p>
+      <ul>
+        <li>3 years in pharma &amp; healthcare</li>
+        <li>Ex-Medical Coder, Knack RCM</li>
+        <li>Healthcare AI Educator</li>
+        <li>Mohali · Chandigarh</li>
+      </ul>
+      <p style="margin:0"><strong style="color:var(--fg)">Saurabh Dubey, Founder</strong> · <a href="https://www.linkedin.com/in/saurabhdubey890">Connect on LinkedIn</a> · <a href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Talk to Saurabh</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Client stories</p>
+      <h2>Our first client stories are being written now</h2>
+      <p>We publish only real results from real practices. These spaces are reserved for our founding clients.</p>
+    </div>
+    <div class="stories">
+      <article class="story reveal"><p>Client testimonial coming soon.</p><small>Founding client · Clinic</small></article>
+      <article class="story reveal"><p>Client testimonial coming soon.</p><small>Founding client · Diagnostic lab</small></article>
+      <article class="story reveal"><p>Client testimonial coming soon.</p><small>Founding client · Billing team</small></article>
+    </div>
+    <p class="reveal" style="margin-top:26px">Want your practice to be one of them? Founding clients get hands-on attention from Saurabh. <a href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Become a founding client</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions clinic owners ask us</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="q-item"><summary>How much does automation cost?</summary><p>Every project is quoted after a free automation audit, so you pay only for the workflows you need.</p></details>
+      <details class="q-item"><summary>How long until it goes live?</summary><p>A first workflow typically goes live in 2–4 weeks. Larger EHR or billing integrations can take longer, and we agree dates after the audit.</p></details>
+      <details class="q-item"><summary>Is our patient data safe?</summary><p>We design HIPAA-aware and GDPR-aware workflows: we use only the data each step needs, encrypt it in transit, and log automated actions.</p></details>
+      <details class="q-item"><summary>Which systems do you work with?</summary><p>EHR/EMR and practice management software, WhatsApp, SMS, email, Google Workspace, calendars, CRMs, payment gateways and custom APIs.</p></details>
+      <details class="q-item"><summary>Do I need technical staff?</summary><p>No. We build, test and maintain the automations, and train your team in plain language.</p></details>
+      <details class="q-item"><summary>What support do we get after launch?</summary><p>We stay with you after go-live: monitoring, fixes, small changes and regular check-ins to see what is working.</p></details>
+      <details class="q-item"><summary>What if something breaks?</summary><p>Workflows are built with alerts and a manual fallback, so your clinic never stops. If a step fails, your team is told and the task moves to a person.</p></details>
+      <details class="q-item"><summary>Can we start small?</summary><p>Yes, and we recommend it. Pick the one task that wastes the most time, such as reminders or intake forms, and start there.</p></details>
+      <details class="q-item"><summary>Will automation replace my staff?</summary><p>No. It removes the repetitive parts of their day so they can focus on patients.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="blob a" style="top:-80px;left:10%"></div><div class="blob b" style="bottom:-120px;top:auto;right:10%"></div>
+  <div class="wrap reveal">
+    <p class="eyebrow">Ready when you are</p>
+    <h2>Your patients deserve your full attention. <span class="grad">Let automation handle the rest.</span></h2>
+    <p>Book a free automation audit. In one call, we'll show you where your team's hours are going and which workflow to start with.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">Book Free Automation Audit</a>
+      <a class="btn btn-ghost" href="mailto:carerouteautomation@gmail.com?subject=Automation%20audit%20for%20my%20practice">Email us</a>
+    </div>
+    <p class="contact-line">Or write to <a href="mailto:carerouteautomation@gmail.com">carerouteautomation@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><div>Care<span>Route</span> Automation</div></a>
+        <p style="margin-top:14px">We automatically route every patient, task and piece of data to the right place, so healthcare teams can focus on care.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#roi">ROI calculator</a></li><li><a href="#founder">Founder</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Pages</h4><ul><li><a href="/services.html">Services</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/about.html">About</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/app/">Android app</a></li><li><a href="/privacy.html">Privacy policy</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:carerouteautomation@gmail.com">carerouteautomation@gmail.com</a></li>
+        <li><a href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">+91 98898 67096 (WhatsApp)</a></li>
+        <li><a href="https://www.linkedin.com/company/carerouteautomation">Follow CareRoute on LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/in/saurabhdubey890">Saurabh Dubey on LinkedIn</a></li>
+        <li>Mohali, Chandigarh, India</li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p style="margin:0">© 2026 CareRoute Automation · carerouteautomation.io. All rights reserved.</p>
+      <p style="margin:6px 0 0">CareRoute Automation provides workflow automation services and does not provide medical advice.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="float-cta">
+  <button class="btn btn-ghost btn-sm" id="askBtn" type="button" style="background:var(--navy2)">Ask CareRoute</button>
+  <a class="btn btn-primary btn-sm" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic">WhatsApp</a>
+</div>
+
+<div class="demo" id="demo" role="dialog" aria-label="CareRoute assistant demo" aria-modal="true">
+  <div class="demo-box">
+    <div class="demo-head"><div><b>CareRoute Assistant</b><span>DEMO</span><div style="font-size:.82rem;color:var(--muted)">Books visits 24/7</div></div><button class="btn btn-ghost btn-sm" id="demoClose" type="button">Close</button></div>
+    <div class="demo-body" id="demoBody"></div>
+    <div class="demo-foot"><span>Scripted demo. No real data.</span><button id="demoReplay" type="button">Replay</button></div>
+  </div>
+</div>
+
+<script>
+/* header menu */
+(function(){
+  var b=document.getElementById('menuBtn'), n=document.getElementById('mainnav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+})();
+
+/* reveal on scroll */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+
+/* card spotlight */
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+});
+
+/* before / after */
+(function(){
+  var day=document.getElementById('day'), bB=document.getElementById('bBefore'), bA=document.getElementById('bAfter'), m=document.getElementById('meter');
+  function set(after){
+    day.classList.toggle('on',after);
+    bB.classList.toggle('on',!after); bA.classList.toggle('on',after);
+    m.textContent = after ? 'Front desk time on manual admin: about 0 hrs of data entry, the routine steps run on their own' : 'Front desk time on manual admin: about 3 hrs of data entry a day';
+  }
+  bB.addEventListener('click',function(){set(false);});
+  bA.addEventListener('click',function(){set(true);});
+})();
+
+/* ROI calculator (same formula as the disclosure) */
+(function(){
+  var cur='INR', rate=83;
+  var pts=document.getElementById('pts'), stf=document.getElementById('stf'), nos=document.getElementById('nos'), val=document.getElementById('val');
+  function money(v){ if(cur==='INR'){return '₹'+Math.round(v).toLocaleString('en-IN');} return '$'+Math.round(v/rate).toLocaleString('en-US'); }
+  function calc(){
+    var p=+pts.value, s=+stf.value, n=+nos.value/100, v=+val.value;
+    document.getElementById('ptsO').textContent=p;
+    document.getElementById('stfO').textContent=s;
+    document.getElementById('nosO').textContent=(+nos.value)+'%';
+    document.getElementById('valO').textContent=money(v);
+    var days=24;
+    var minutesSaved=p*days*4;
+    var cap=0.4*s*8*days*60;
+    var hours=Math.min(minutesSaved,cap)/60;
+    var recovered=p*days*n*0.3*v;
+    var costSaved=hours*200;
+    document.getElementById('hrs').textContent=Math.round(hours)+' hrs';
+    document.getElementById('rev').textContent=money(recovered);
+    document.getElementById('cost').textContent=money(costSaved);
+  }
+  [pts,stf,nos,val].forEach(function(i){i.addEventListener('input',calc);});
+  document.getElementById('curInr').addEventListener('click',function(){cur='INR';this.classList.add('on');document.getElementById('curUsd').classList.remove('on');calc();});
+  document.getElementById('curUsd').addEventListener('click',function(){cur='USD';this.classList.add('on');document.getElementById('curInr').classList.remove('on');calc();});
+  calc();
+})();
+
+/* quiz */
+(function(){
+  var qs=document.querySelectorAll('.quiz .q'), i=0, ans=[], bar=document.getElementById('qbar'), cnt=document.getElementById('qcount');
+  var recs={
+    phones:'AI Voice Receptionist & 24/7 Chat',
+    noshow:'Smart Scheduling & Reminders',
+    insurance:'Insurance Eligibility & Prior Auth',
+    data:'AI Patient Intake & Digital Forms',
+    billing:'Medical Billing & Revenue Cycle',
+    dash:'Real-time Dashboards & Reporting'
+  };
+  function show(){
+    qs.forEach(function(q,k){q.classList.toggle('on',k===i);});
+    bar.style.width=((i)/3*100)+'%';
+    cnt.textContent='Question '+(i+1)+' of 3';
+  }
+  document.querySelectorAll('.quiz .opts button').forEach(function(b){
+    b.addEventListener('click',function(){
+      ans.push(b.getAttribute('data-a')); i++;
+      if(i<3){show();return;}
+      bar.style.width='100%';
+      document.querySelectorAll('.quiz .q').forEach(function(q){q.classList.remove('on');});
+      cnt.textContent='Done';
+      var list=[];
+      var first=ans[0], pain=ans[1];
+      if(pain==='phones'||pain==='noshow'||pain==='insurance'||pain==='data'){list.push(recs[pain]);}
+      if(ans[1]==='insurance'){list.push(recs.billing);}
+      list.push(recs.data); list.push(recs.noshow); list.push(recs.phones); list.push(recs.dash);
+      var seen={}, top=[];
+      list.forEach(function(x){if(!seen[x]&&top.length<3){seen[x]=1;top.push(x);}});
+      var ul=document.getElementById('qlist'); ul.innerHTML='';
+      top.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+      document.getElementById('qresult').style.display='block';
+    });
+  });
+  show();
+})();
+
+/* scripted assistant demo (no real data, no network) */
+(function(){
+  var open=document.getElementById('askBtn'), dlg=document.getElementById('demo'), body=document.getElementById('demoBody');
+  var script=[
+    ['bot','Hi, I am the CareRoute demo assistant. Scripted demo, no real data.'],
+    ['me','Do you have a slot tomorrow morning?'],
+    ['bot','Yes. I have 10:30 and 11:15 free tomorrow. Which one suits you?'],
+    ['me','10:30 please.'],
+    ['bot','Booked for 10:30. You will get a reminder the evening before. Anything urgent goes straight to our staff.']
+  ];
+  var timers=[];
+  function clear(){timers.forEach(clearTimeout);timers=[];body.innerHTML='';}
+  function play(){
+    clear();
+    script.forEach(function(m,k){
+      timers.push(setTimeout(function(){
+        var d=document.createElement('div'); d.className='msg '+m[0]; d.textContent=m[1]; body.appendChild(d);
+      }, 500 + k*1100));
+    });
+  }
+  open.addEventListener('click',function(){dlg.classList.add('open');play();});
+  document.getElementById('demoClose').addEventListener('click',function(){dlg.classList.remove('open');clear();});
+  document.getElementById('demoReplay').addEventListener('click',play);
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.classList.remove('open');clear();}});
+})();
+</script>
+</body>
+</html>
