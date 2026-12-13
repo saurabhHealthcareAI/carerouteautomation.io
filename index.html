@@ -1089,7 +1089,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
       </ul>
       <div class="letter-ctas">
         <a class="btn btn-primary magnetic" href="https://www.linkedin.com/in/saurabhdubey890" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>Connect on LinkedIn</a>
-        <a class="btn btn-ghost js-book" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic" target="_blank" rel="noopener">Talk to Saurabh</a>
+        <a class="btn btn-ghost js-wa" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic" target="_blank" rel="noopener">Talk to Saurabh</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/company/carerouteautomation" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>Follow CareRoute</a>
       </div>
     </div>
@@ -1111,7 +1111,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
     </div>
     <div class="tst-cta">
       <p>Want your practice to be one of them? Founding clients get hands-on attention from Saurabh.</p>
-      <a class="btn btn-primary js-book magnetic" href="https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic" target="_blank" rel="noopener">Become a founding client</a>
+      <a class="btn btn-primary magnetic" href="/contact.html?founding=yes#enquiry">Become a founding client</a>
     </div>
   </div>
 </section>
@@ -1239,14 +1239,17 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
    CONFIG: edit these when your details change
    ===================================================== */
 const CONFIG = {
-  // Paste your Calendly / Cal.com link here. While empty, booking buttons open WhatsApp.
-  bookingUrl: "",
+  // Every "Book" button opens the Free Automation Audit form on the Contact page.
+  bookingUrl: "/contact.html#enquiry",
   companyEmail: "carerouteautomation@gmail.com",
   website: "https://carerouteautomation.io/",
   whatsappUrl: "https://wa.me/919889867096?text=Hi%20Saurabh%2C%20I%27d%20like%20to%20automate%20my%20clinic",
 };
 const BOOK = CONFIG.bookingUrl || CONFIG.whatsappUrl;
-document.querySelectorAll(".js-book").forEach(a => a.href = BOOK);
+document.querySelectorAll(".js-book").forEach(a => {
+  a.href = BOOK;
+  if (BOOK.charAt(0) === "/") { a.removeAttribute("target"); a.removeAttribute("rel"); }
+});
 document.querySelectorAll(".js-wa").forEach(a => a.href = CONFIG.whatsappUrl);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
