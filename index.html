@@ -675,6 +675,19 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
   .pre { opacity: 1; transform: none; }
 }
 .stats .stat b{display:block;font:800 2.6rem/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:inherit}.stats .stat b .count{font:inherit;color:inherit}.stats .stat span:not(.count){display:block;margin-top:8px;font-size:.95rem;line-height:1.45;opacity:.78}
+/* cr-home-dd:start */
+.nav-links .has-dd{position:relative}
+.nav-links .dd-panel{display:none;position:absolute;top:100%;left:-12px;width:min(600px,92vw);padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);grid-template-columns:1fr 1fr;gap:2px 8px;z-index:60}
+.nav-links .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-links .has-dd:hover .dd-panel,.nav-links .has-dd:focus-within .dd-panel{display:grid}
+.nav-links .dd-panel a{display:block;padding:8px 10px;border-radius:10px;font-size:.9rem;font-weight:500;color:var(--fg);white-space:normal}
+.nav-links .dd-panel a:hover{background:var(--surface-2)}
+.nav-links .dd-panel .all{grid-column:1/-1;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;color:var(--accent-ink);font-weight:700}
+.svc .svc-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:.9rem;color:var(--accent-ink);text-decoration:none}.svc .svc-more .icon{width:16px;height:16px}
+.svc-index{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:22px auto 0;max-width:980px}
+.svc-index a{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:var(--fg);background:var(--surface)}
+.svc-index a:hover{border-color:var(--accent);color:var(--accent-ink)}
+/* cr-home-dd:end */
 </style>
 </head>
 <body>
@@ -740,7 +753,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
         <span>Care<span class="route">Route</span><small>Automation</small></span>
       </a>
       <ul class="nav-links">
-        <li><a href="/services.html">Services</a></li>
+        <li class="has-dd"><a href="/services/">Services</a><div class="dd-panel"><a href="/services/ai-patient-intake">AI Patient Intake &amp; Digital Forms</a><a href="/services/smart-scheduling-reminders">Smart Scheduling &amp; Reminders</a><a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a><a href="/services/insurance-eligibility-prior-authorization">Insurance Eligibility &amp; Prior Auth</a><a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a><a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a><a href="/services/lab-report-delivery">Lab &amp; Report Delivery</a><a href="/services/patient-follow-up-recall">Follow-up, Recall &amp; Retention</a><a href="/services/lead-generation-crm">Lead Generation &amp; CRM Automation</a><a href="/services/reviews-reputation">Reviews &amp; Reputation</a><a href="/services/staff-ops-hr-workflows">Staff Ops &amp; HR Workflows</a><a href="/services/healthcare-dashboards-reporting">Real-time Dashboards &amp; Reporting</a><a class="all" href="/services/">View all services &rarr;</a></div></li>
         <li><a href="/industries.html">Industries</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="/about.html">About</a></li>
@@ -759,7 +772,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
     </nav>
     <div class="mobile-nav" id="mobileNav">
       <ul>
-        <li><a href="/services.html">Services</a></li>
+        <li><a href="/services/">Services</a></li>
         <li><a href="/industries.html">Industries</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#roi">ROI calculator</a></li>
@@ -896,6 +909,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
       <p class="lede">Start with the one that hurts most. Each service works on its own and connects to the others as you grow.</p>
     </div>
     <div class="svc-grid" id="svcGrid"></div>
+    <ul class="svc-index" aria-label="All services"><li><a href="/services/ai-patient-intake">Patient Intake &amp; Digital Forms</a></li><li><a href="/services/smart-scheduling-reminders">Scheduling &amp; Reminders</a></li><li><a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a></li><li><a href="/services/insurance-eligibility-prior-authorization">Insurance Eligibility &amp; Prior Auth</a></li><li><a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a></li><li><a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a></li><li><a href="/services/lab-report-delivery">Lab &amp; Report Delivery</a></li><li><a href="/services/patient-follow-up-recall">Follow-up, Recall &amp; Retention</a></li><li><a href="/services/lead-generation-crm">Lead Generation &amp; CRM</a></li><li><a href="/services/reviews-reputation">Reviews &amp; Reputation</a></li><li><a href="/services/staff-ops-hr-workflows">Staff Ops &amp; HR Workflows</a></li><li><a href="/services/healthcare-dashboards-reporting">Dashboards &amp; Reporting</a></li></ul>
     <div class="after-note" style="justify-content:center">
       <span>Not sure where to start?</span>
       <a class="btn btn-ghost btn-sm" href="#quiz">Take the 30-second quiz <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
@@ -1181,9 +1195,26 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
         </ul>
       </div>
       <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services/ai-patient-intake">Patient Intake &amp; Digital Forms</a></li>
+          <li><a href="/services/smart-scheduling-reminders">Scheduling &amp; Reminders</a></li>
+          <li><a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a></li>
+          <li><a href="/services/insurance-eligibility-prior-authorization">Insurance Eligibility &amp; Prior Auth</a></li>
+          <li><a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a></li>
+          <li><a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a></li>
+          <li><a href="/services/lab-report-delivery">Lab &amp; Report Delivery</a></li>
+          <li><a href="/services/patient-follow-up-recall">Follow-up, Recall &amp; Retention</a></li>
+          <li><a href="/services/lead-generation-crm">Lead Generation &amp; CRM</a></li>
+          <li><a href="/services/reviews-reputation">Reviews &amp; Reputation</a></li>
+          <li><a href="/services/staff-ops-hr-workflows">Staff Ops &amp; HR Workflows</a></li>
+          <li><a href="/services/healthcare-dashboards-reporting">Dashboards &amp; Reporting</a></li>
+        </ul>
+      </div>
+      <div>
         <h4>Pages</h4>
         <ul>
-          <li><a href="/services.html">Services</a></li>
+          <li><a href="/services/">Services</a></li>
           <li><a href="/industries.html">Industries</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/faq.html">FAQ</a></li>
@@ -1310,6 +1341,7 @@ const SERVICES = [
   { id: "dash", icon: "chart", t: "Real-time Dashboards & Reporting", b: "Today's numbers without opening a spreadsheet.",
     pts: ["Bookings, no-shows, revenue and leads live", "Daily summary sent to the owner automatically", "Spot problems before they grow"] },
 ];
+const SVC_URL = {"intake": "ai-patient-intake", "remind": "smart-scheduling-reminders", "voice": "ai-voice-receptionist", "insurance": "insurance-eligibility-prior-authorization", "billing": "medical-billing-revenue-cycle", "ehr": "ehr-emr-integrations", "lab": "lab-report-delivery", "followup": "patient-follow-up-recall", "leads": "lead-generation-crm", "reviews": "reviews-reputation", "staff": "staff-ops-hr-workflows", "dash": "healthcare-dashboards-reporting"};
 $("#svcGrid").innerHTML = SERVICES.map(s => `
   <article class="svc reveal">
     <span class="ico">${ico(s.icon)}</span>
@@ -1319,6 +1351,7 @@ $("#svcGrid").innerHTML = SERVICES.map(s => `
       <summary><span class="more-l">Learn</span>${ico("chev")}</summary>
       <ul>${s.pts.map(p => `<li>${ico("check")}<span>${p}</span></li>`).join("")}</ul>
     </details>
+    <a class="svc-more" href="/services/${SVC_URL[s.id]}" aria-label="${s.t.replace("&", "&amp;")}: full service details">Full service details ${ico("arrow")}</a>
   </article>`).join("");
 
 /* ---------- hero route animation ---------- */

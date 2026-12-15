@@ -2,15 +2,30 @@
 
 > CareRoute Automation builds healthcare workflow and AI automation for clinics, hospitals, diagnostic labs, pharmacies, telehealth teams and medical billing companies. Slogan: "Automate the admin. Elevate the care." Based in Mohali, Punjab, India; serves clients worldwide.
 
-CareRoute Automation designs HIPAA-aware and GDPR-aware workflows: it collects only the data a process needs.
+CareRoute Automation designs HIPAA-aware and GDPR-aware workflows (an approach, not a certification): it collects only the data a process needs. Every project starts with a free automation audit, then follows four steps: Discover, Map the Route, Automate, Optimize.
 
 ## Services
 
-- [Services](https://carerouteautomation.io/services.html): Free Automation Audit, Booking and WhatsApp Reminders, Digital Patient Intake, AI Receptionist and 24/7 Chat, Billing Claims and Insurance, EHR and System Integrations, Follow-up and Patient Recall, Live Dashboards and Reports, Insurance Eligibility and Prior Authorization, Lab and Report Delivery, Lead Generation and CRM, Reviews and Reputation, Staff Operations and HR Workflows.
+- [All services](https://carerouteautomation.io/services/): overview of the twelve services.
+- [AI Patient Intake & Digital Forms](https://carerouteautomation.io/services/ai-patient-intake): Digital patient intake that sends pre-visit forms, captures consent and history, and puts clean data into your EHR. No clipboards, no retyping.
+- [Smart Scheduling & Reminders](https://carerouteautomation.io/services/smart-scheduling-reminders): Online and WhatsApp booking with automated SMS, WhatsApp and email reminders. Fewer no-shows, a fuller calendar and less phone time for staff.
+- [AI Voice Receptionist & 24/7 Chat](https://carerouteautomation.io/services/ai-voice-receptionist): An AI receptionist that answers calls and chats around the clock, handles common questions, books appointments and hands complex cases to your staff.
+- [Insurance Eligibility & Prior Auth](https://carerouteautomation.io/services/insurance-eligibility-prior-authorization): Automated insurance eligibility checks before visits and tracked prior authorization requests, so coverage problems surface early and payments are not held up.
+- [Medical Billing & Revenue Cycle](https://carerouteautomation.io/services/medical-billing-revenue-cycle): Revenue cycle automation for clinics and billing teams: claim checks before submission, denial follow-up tasks and payment tracking in one place.
+- [EHR/EMR & System Integrations](https://carerouteautomation.io/services/ehr-emr-integrations): Connect your EHR, practice software, labs, billing, CRM and messaging tools so data flows automatically. Built with n8n, Zapier, Make or direct APIs.
+- [Lab & Report Delivery](https://carerouteautomation.io/services/lab-report-delivery): Automated lab and report delivery: results routed to the ordering doctor, patients notified securely when reports are ready and critical values escalated.
+- [Follow-up, Recall & Retention](https://carerouteautomation.io/services/patient-follow-up-recall): Automated patient follow-ups, recall reminders for check-ups and refills, and re-engagement for lapsed patients, so patients come back when they should.
+- [Lead Generation & CRM Automation](https://carerouteautomation.io/services/lead-generation-crm): Capture every enquiry from your website, ads and WhatsApp in one CRM, reply instantly, follow up on time and see which channels bring real patients.
+- [Reviews & Reputation](https://carerouteautomation.io/services/reviews-reputation): Ask happy patients for reviews at the right moment, route unhappy feedback to you privately first and get draft replies for your team to approve. No fake reviews.
+- [Staff Ops & HR Workflows](https://carerouteautomation.io/services/staff-ops-hr-workflows): Automate onboarding checklists, shift rosters, leave requests and licence renewal reminders, so the people running your clinic spend less time on internal admin.
+- [Real-time Dashboards & Reporting](https://carerouteautomation.io/services/healthcare-dashboards-reporting): Live dashboards for bookings, no-shows, revenue and leads, plus a daily summary for owners. See today's numbers without opening a spreadsheet.
+
+## Company
+
 - [Industries](https://carerouteautomation.io/industries.html): who the services are built for.
 - [About](https://carerouteautomation.io/about.html): the company and its founder, Saurabh Dubey.
-- [FAQ](https://carerouteautomation.io/faq.html): common questions about scope, data handling and onboarding.
-- [Contact](https://carerouteautomation.io/contact.html): contact form and email, carerouteautomation@gmail.com.
+- [FAQ](https://carerouteautomation.io/faq.html): common questions about scope, cost, data handling and onboarding.
+- [Contact](https://carerouteautomation.io/contact.html): free automation audit form and email, carerouteautomation@gmail.com.
 
 ## Optional
 
