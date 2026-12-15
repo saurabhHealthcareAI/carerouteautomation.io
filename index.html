@@ -753,7 +753,7 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
         <span>Care<span class="route">Route</span><small>Automation</small></span>
       </a>
       <ul class="nav-links">
-        <li class="has-dd"><a href="/services/">Services</a><div class="dd-panel"><a href="/services/ai-patient-intake">AI Patient Intake &amp; Digital Forms</a><a href="/services/smart-scheduling-reminders">Smart Scheduling &amp; Reminders</a><a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a><a href="/services/insurance-eligibility-prior-authorization">Insurance Eligibility &amp; Prior Auth</a><a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a><a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a><a href="/services/lab-report-delivery">Lab &amp; Report Delivery</a><a href="/services/patient-follow-up-recall">Follow-up, Recall &amp; Retention</a><a href="/services/lead-generation-crm">Lead Generation &amp; CRM Automation</a><a href="/services/reviews-reputation">Reviews &amp; Reputation</a><a href="/services/staff-ops-hr-workflows">Staff Ops &amp; HR Workflows</a><a href="/services/healthcare-dashboards-reporting">Real-time Dashboards &amp; Reporting</a><a class="all" href="/services/">View all services &rarr;</a></div></li>
+        <li><a href="/services/">Services</a></li>
         <li><a href="/industries.html">Industries</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="/about.html">About</a></li>
@@ -909,7 +909,6 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
       <p class="lede">Start with the one that hurts most. Each service works on its own and connects to the others as you grow.</p>
     </div>
     <div class="svc-grid" id="svcGrid"></div>
-    <ul class="svc-index" aria-label="All services"><li><a href="/services/ai-patient-intake">Patient Intake &amp; Digital Forms</a></li><li><a href="/services/smart-scheduling-reminders">Scheduling &amp; Reminders</a></li><li><a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a></li><li><a href="/services/insurance-eligibility-prior-authorization">Insurance Eligibility &amp; Prior Auth</a></li><li><a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a></li><li><a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a></li><li><a href="/services/lab-report-delivery">Lab &amp; Report Delivery</a></li><li><a href="/services/patient-follow-up-recall">Follow-up, Recall &amp; Retention</a></li><li><a href="/services/lead-generation-crm">Lead Generation &amp; CRM</a></li><li><a href="/services/reviews-reputation">Reviews &amp; Reputation</a></li><li><a href="/services/staff-ops-hr-workflows">Staff Ops &amp; HR Workflows</a></li><li><a href="/services/healthcare-dashboards-reporting">Dashboards &amp; Reporting</a></li></ul>
     <div class="after-note" style="justify-content:center">
       <span>Not sure where to start?</span>
       <a class="btn btn-ghost btn-sm" href="#quiz">Take the 30-second quiz <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
@@ -1197,18 +1196,11 @@ footer { border-top: 1px solid var(--line); background: var(--surface); padding-
       <div>
         <h4>Services</h4>
         <ul>
-          <li><a href="/services/ai-patient-intake">Patient Intake &amp; Digital Forms</a></li>
-          <li><a href="/services/smart-scheduling-reminders">Scheduling &amp; Reminders</a></li>
-          <li><a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a></li>
-          <li><a href="/services/insurance-eligibility-prior-authorization">Insurance Eligibility &amp; Prior Auth</a></li>
-          <li><a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a></li>
-          <li><a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a></li>
-          <li><a href="/services/lab-report-delivery">Lab &amp; Report Delivery</a></li>
-          <li><a href="/services/patient-follow-up-recall">Follow-up, Recall &amp; Retention</a></li>
-          <li><a href="/services/lead-generation-crm">Lead Generation &amp; CRM</a></li>
-          <li><a href="/services/reviews-reputation">Reviews &amp; Reputation</a></li>
-          <li><a href="/services/staff-ops-hr-workflows">Staff Ops &amp; HR Workflows</a></li>
-          <li><a href="/services/healthcare-dashboards-reporting">Dashboards &amp; Reporting</a></li>
+          <li><a href="/services/#access">Patient access</a></li>
+          <li><a href="/services/#revenue">Revenue cycle</a></li>
+          <li><a href="/services/#clinical">Clinical data &amp; integrations</a></li>
+          <li><a href="/services/#growth">Growth &amp; retention</a></li>
+          <li><a href="/services/#team">Team operations</a></li>
         </ul>
       </div>
       <div>
@@ -1351,7 +1343,7 @@ $("#svcGrid").innerHTML = SERVICES.map(s => `
       <summary><span class="more-l">Learn</span>${ico("chev")}</summary>
       <ul>${s.pts.map(p => `<li>${ico("check")}<span>${p}</span></li>`).join("")}</ul>
     </details>
-    <a class="svc-more" href="/services/${SVC_URL[s.id]}" aria-label="${s.t.replace("&", "&amp;")}: full service details">Full service details ${ico("arrow")}</a>
+    <a class="svc-more" href="/services/#${SVC_URL[s.id]}" aria-label="${s.t.replace("&", "&amp;")}: full service details">Full service details ${ico("arrow")}</a>
   </article>`).join("");
 
 /* ---------- hero route animation ---------- */

@@ -1,4 +1,4 @@
-"""Build the /services hub, one page per service, and the shared header/footer on subpages.
+"""Build the single /services/ page (all 12 services as sections), redirects for old per-service URLs,
 
 Run from the repository root:  python _tools/build_site.py
 Safe to run again: generated pages are rewritten, existing pages are patched idempotently.
@@ -25,7 +25,8 @@ e = html.escape
 
 
 def surl(slug):
-    return f"/services/{slug}"
+    """All services live on one page; each has its own section."""
+    return f"/services/#{slug}"
 
 
 def read(p):
@@ -76,7 +77,7 @@ CHROME_CSS = """/* cr-chrome:start */
 .svc-links a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.84rem;color:var(--fg)}
 .svc-links a:hover{border-color:var(--teal);color:var(--teal)}
 @media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:12px 0}.nav-main{width:100%;margin:0}.dd{position:static;flex-wrap:wrap}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:none}.dd.open .dd-menu{display:grid;position:static;transform:none;width:100%;grid-template-columns:1fr;margin:6px 0}.nav-main .nav-cta{margin-left:0}}
+@media(max-width:760px){header{position:static}.bar{flex-wrap:wrap;height:auto;padding:12px 0}.nav-main{width:100%;margin:0}.dd{position:static;flex-wrap:wrap}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:none}.dd.open .dd-menu{display:grid;position:static;transform:none;width:100%;grid-template-columns:1fr;margin:6px 0}.nav-main .nav-cta{margin-left:0}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 /* cr-chrome:end */"""
 
@@ -109,6 +110,35 @@ a.card .more{display:inline-block;margin-top:10px;color:var(--teal);font-weight:
 .group{margin-top:34px}
 .group>p{color:var(--muted);margin:-4px 0 0}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:34px 0 10px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.jump-cat{display:block;color:var(--fg);font:700 .95rem/1.3 'Plus Jakarta Sans',sans-serif;margin-bottom:8px}
+.jump ul{list-style:none;margin:0;padding:0}
+.jump li{margin:0 0 6px;font-size:.88rem}
+.jump li a{color:var(--muted)}
+.jump li a:hover,.jump-cat:hover{color:var(--teal)}
+.group{margin-top:56px;scroll-margin-top:84px}
+.group-head h2{margin:0 0 6px;font-size:1.8rem}
+.group-head p{color:var(--muted);margin:0;max-width:640px}
+.group-head .eyebrow{margin-bottom:6px}
+.svc-sec{margin:22px 0;padding:28px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035);scroll-margin-top:84px}
+.svc-sec:target{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,181,166,.18)}
+.svc-top h3{font:800 1.45rem/1.2 'Plus Jakarta Sans',sans-serif;margin:0 0 8px}
+.svc-lead{color:var(--fg);opacity:.9;font-size:1.05rem;margin:0 0 6px;max-width:760px}
+.svc-sec h4{font:700 .8rem/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:22px 0 8px}
+.svc-sec p{color:var(--muted);margin:0 0 10px}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding:0 0 0 28px;margin:0 0 11px;color:var(--muted);font-size:.95rem}
+.checks li b{color:var(--fg);font-weight:600}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23042d2a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.svc-faq{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.svc-faq summary{cursor:pointer;color:var(--fg);font-weight:600;list-style:none}
+.svc-faq summary::before{content:"+";display:inline-block;width:20px;color:var(--teal);font-weight:800}
+.svc-faq[open] summary::before{content:"\2212"}
+.svc-faq .q{padding:12px 0 0;border:0}
+.svc-faq h4{text-transform:none;letter-spacing:0;color:var(--fg);font-size:1rem;margin:6px 0 4px}
+.svc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin:16px 0 0!important;font-size:.9rem}
+.mini-cta{font-weight:700}
+.svc-sec .chips li{font-size:.82rem;padding:4px 11px}
 /* cr-svc:end */"""
 
 CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
@@ -120,15 +150,12 @@ NAV_JS = """<script>/* cr-nav */document.querySelectorAll('.dd-t').forEach(funct
 def header(active=""):
     def cur(k):
         return ' aria-current="page"' if k == active else ""
-    menu = "".join(f'<a href="{surl(s["slug"])}">{e(s["name"])}</a>' for s in SERVICES)
     return (
         '<header><div class="wrap"><div class="bar">\n'
         f'<a class="brand" href="/">{LOGO}<div>Care<span>Route</span> Automation</div></a>\n'
         '<nav class="nav-main" aria-label="Main">'
         f'<a href="/"{cur("home")}>Home</a>'
-        f'<div class="dd"><a href="/services/"{cur("services")}>Services</a>'
-        f'<button class="dd-t" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Show all services">{CHEVRON}</button>'
-        f'<div class="dd-menu" id="dd-services">{menu}<a class="all" href="/services/">View all services &rarr;</a></div></div>'
+        f'<a href="/services/"{cur("services")}>Services</a>'
         f'<a href="/industries.html"{cur("industries")}>Industries</a>'
         f'<a href="/about.html"{cur("about")}>About</a>'
         f'<a href="/faq.html"{cur("faq")}>FAQ</a>'
@@ -139,7 +166,7 @@ def header(active=""):
 
 
 def footer():
-    svc = "".join(f'<li><a href="{surl(s["slug"])}">{e(s["short"])}</a></li>' for s in SERVICES)
+    svc = "".join(f'<li><a href="/services/#{k}">{e(n)}</a></li>' for k, n, _ in CATEGORIES)
     return (
         '<footer><div class="wrap">\n<div class="foot-grid">\n'
         '<div><div class="brand" style="color:var(--fg)">Care<span style="color:var(--teal)">Route</span> Automation</div>'
@@ -265,124 +292,98 @@ PRIVACY_NOTE = ('<div class="note"><b>Privacy-first by design.</b> Every workflo
                 'Clinical decisions always stay with clinicians. <a href="/privacy.html">Read our privacy policy</a>.</div>')
 
 
-# ---------------------------------------------------------------- service page
-def service_page(s):
-    path = surl(s["slug"])
-    cat = CAT[s["cat"]]
-    trail = [("Home", "/"), ("Services", "/services/"), (s["name"], path)]
-    graph = [
-        {"@type": "Service", "@id": SITE + path + "#service", "name": s["name"], "serviceType": s["name"],
-         "description": s["desc"], "url": SITE + path, "category": cat[1],
-         "provider": {"@id": SITE + "/#org"}, "areaServed": "Worldwide",
-         "audience": {"@type": "Audience", "audienceType": ", ".join(s["for"])},
-         "isRelatedTo": [{"@type": "Service", "name": BY_SLUG[r]["name"], "url": SITE + surl(r)} for r in s["related"]]},
-        {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": s["title"], "description": s["desc"],
-         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + path + "#service"},
-         "breadcrumb": {"@id": SITE + path + "#breadcrumb"}},
-        dict(crumbs_ld(trail), **{"@id": SITE + path + "#breadcrumb"}),
-        {"@type": "FAQPage", "@id": SITE + path + "#faq", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faqs"]]},
-        ORG_REF, WEBSITE_REF,
-    ]
-    feats = "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d in s["features"])
-    steps = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in s["steps"])
-    tools = "".join(f"<li>{e(t)}</li>" for t in s["tools"])
-    who = "".join(f'<li><a href="/industries.html">{e(t)}</a></li>' for t in s["for"])
-    faqs = "".join(f'<div class="q"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in s["faqs"])
-    rel = "".join(
-        f'<a class="card" href="{surl(r)}"><span class="cat">{e(CAT[BY_SLUG[r]["cat"]][1])}</span><h3>{e(BY_SLUG[r]["name"])}</h3>'
-        f'<p>{e(BY_SLUG[r]["lead"].split(". ")[0].rstrip("."))}.</p><span class="more">Learn more &rarr;</span></a>'
-        for r in s["related"])
-    problem = "".join(f"<p>{e(p)}</p>" for p in s["problem"])
-    body = f"""{header("services")}
-<main><div class="wrap">
-{crumbs([(n, p if p != path else None) for n, p in trail])}
-<p class="eyebrow">{e(cat[1])}</p>
-<h1>{e(s["name"])}</h1>
-<p class="lead">{e(s["lead"])}</p>
-{cta_row()}
-
-<h2>The problem it solves</h2>
-{problem}
-
-<h2>What's included</h2>
-<div class="feat">{feats}</div>
-
-<h2>How it works</h2>
-<p>Every project follows the same route: <b>Discover</b> with a free audit, <b>Map the Route</b>, <b>Automate</b>, then <b>Optimize</b>. For {e(s["short"].lower())}, that looks like this:</p>
-<ol class="steps">{steps}</ol>
-
-<div class="two">
-<div><h2>Works with your tools</h2><ul class="chips">{tools}</ul><p style="color:var(--muted);font-size:.92rem">Exact integrations depend on what each system allows. We confirm them in your free audit.</p></div>
-<div><h2>Who it's for</h2><ul class="chips">{who}</ul><p style="color:var(--muted);font-size:.92rem">See all the <a href="/industries.html">care teams we work with</a>.</p></div>
-</div>
-
-<h2>Safe and accountable</h2>
-{PRIVACY_NOTE}
-
-<h2>Frequently asked questions</h2>
-{faqs}
-<p style="margin-top:14px"><a href="/faq.html">More questions about cost, timelines and data safety &rarr;</a></p>
-
-<h2>Related services</h2>
-<div class="grid">{rel}</div>
-<p><a href="/services/">See all 12 healthcare automation services &rarr;</a></p>
-
-{band("Start with a free automation audit", f"Tell us how your team handles {e(s['short'].lower())} today. We will map the workflow, show you what can be automated first and give you a clear quote, with no obligation.")}
-</div></main>
+# ---------------------------------------------------------------- old per-service URLs -> sections of /services/
+def service_redirect(s):
+    target = surl(s["slug"])
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{e(s["name"])} | CareRoute Automation</title>
+<link rel="canonical" href="{SITE}/services/">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace('{target}')</script>
+</head><body><p>This service is now described on our <a href="{target}">services page</a>.</p></body></html>
 """
-    return head(s["title"], s["desc"], path, ld(graph)) + body + tail()
 
 
-# ---------------------------------------------------------------- hub page
+# ---------------------------------------------------------------- the single services page
+def service_section(s):
+    cat = CAT[s["cat"]]
+    feats = "".join(f"<li><b>{e(t)}.</b> {e(d)}</li>" for t, d in s["features"])
+    tools = "".join(f"<li>{e(t)}</li>" for t in s["tools"])
+    who = ", ".join(e(t) for t in s["for"])
+    faqs = "".join(f'<div class="q"><h4>{e(q)}</h4><p>{e(a)}</p></div>' for q, a in s["faqs"])
+    rel = " &middot; ".join(f'<a href="{surl(r)}">{e(BY_SLUG[r]["short"])}</a>' for r in s["related"])
+    return f"""<article class="svc-sec" id="{s["slug"]}" aria-labelledby="{s["slug"]}-h">
+<div class="svc-top"><span class="cat">{e(cat[1])}</span><h3 id="{s["slug"]}-h">{e(s["name"])}</h3><p class="svc-lead">{e(s["lead"])}</p></div>
+<div class="two">
+<div><h4>The problem it solves</h4><p>{e(s["problem"][0])}</p><p>{e(s["problem"][1])}</p>
+<h4>Built for</h4><p>{who}</p>
+<h4>Works with</h4><ul class="chips">{tools}</ul></div>
+<div><h4>What's included</h4><ul class="checks">{feats}</ul></div>
+</div>
+<details class="svc-faq"><summary>Questions about {e(s["short"])}</summary>{faqs}</details>
+<p class="svc-foot"><span>Pairs well with: {rel}</span><a class="mini-cta" href="{AUDIT}">Discuss this in a free audit &rarr;</a></p>
+</article>"""
+
+
 def hub_page():
     path = "/services/"
     title = "Healthcare Automation Services | CareRoute Automation"
-    desc = ("Twelve healthcare automation services, from patient intake, reminders and an AI receptionist to billing, "
-            "EHR integrations, lab reports and dashboards.")
+    desc = ("Healthcare automation services for clinics, hospitals, labs and billing teams: patient intake, reminders, "
+            "AI receptionist, billing, EHR integration, lab reports and dashboards.")
     trail = [("Home", "/"), ("Services", path)]
+    all_faqs = [qa for s in SERVICES for qa in s["faqs"]]
     graph = [
-        {"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc,
+        {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc,
          "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"},
-         "breadcrumb": {"@id": SITE + path + "#breadcrumb"}, "mainEntity": {"@id": SITE + path + "#list"}},
-        {"@type": "ItemList", "@id": SITE + path + "#list", "name": "CareRoute Automation services", "numberOfItems": len(SERVICES),
-         "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE + surl(s["slug"]), "name": s["name"]}
-                             for i, s in enumerate(SERVICES, 1)]},
-        {"@type": "OfferCatalog", "@id": SITE + path + "#catalog", "name": "Healthcare automation services",
-         "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": SITE + surl(s["slug"]),
-                                                                  "provider": {"@id": SITE + "/#org"}}} for s in SERVICES]},
+         "breadcrumb": {"@id": SITE + path + "#breadcrumb"}, "mainEntity": {"@id": SITE + path + "#catalog"}},
+        {"@type": "OfferCatalog", "@id": SITE + path + "#catalog", "name": "CareRoute Automation services",
+         "numberOfItems": len(SERVICES),
+         "itemListElement": [{"@type": "Offer", "position": i, "itemOffered": {
+             "@type": "Service", "@id": SITE + path + "#" + s["slug"], "name": s["name"], "description": s["desc"],
+             "url": SITE + path + "#" + s["slug"], "category": CAT[s["cat"]][1], "areaServed": "Worldwide",
+             "provider": {"@id": SITE + "/#org"}}} for i, s in enumerate(SERVICES, 1)]},
         dict(crumbs_ld(trail), **{"@id": SITE + path + "#breadcrumb"}),
-        ORG_REF, WEBSITE_REF,
+        {"@type": "FAQPage", "@id": SITE + path + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in all_faqs]},
+        dict(ORG_REF, hasOfferCatalog={"@id": SITE + path + "#catalog"}), WEBSITE_REF,
     ]
-    groups = []
-    for key, name, blurb in CATEGORIES:
-        cards = "".join(
-            f'<a class="card" href="{surl(s["slug"])}"><h3>{e(s["name"])}</h3><p>{e(s["lead"].split(". ")[0].rstrip("."))}.</p>'
-            f'<span class="more">Learn more &rarr;</span></a>' for s in SERVICES if s["cat"] == key)
-        groups.append(f'<section class="group"><h2>{e(name)}</h2><p>{e(blurb)}</p><div class="grid">{cards}</div></section>')
+    jump = "".join(
+        f'<div class="jump-col"><a class="jump-cat" href="#{k}">{e(n)}</a><ul>'
+        + "".join(f'<li><a href="#{s["slug"]}">{e(s["short"])}</a></li>' for s in SERVICES if s["cat"] == k)
+        + "</ul></div>" for k, n, _ in CATEGORIES)
+    groups = "".join(
+        f'<section class="group" id="{k}" aria-labelledby="{k}-h"><div class="group-head"><p class="eyebrow">{i:02d} &middot; {len([s for s in SERVICES if s["cat"] == k])} services</p>'
+        f'<h2 id="{k}-h">{e(n)}</h2><p>{e(b)}</p></div>'
+        + "".join(service_section(s) for s in SERVICES if s["cat"] == k) + "</section>"
+        for i, (k, n, b) in enumerate(CATEGORIES, 1))
     body = f"""{header("services")}
 <main><div class="wrap">
 {crumbs([("Home", "/"), ("Services", None)])}
 <p class="eyebrow">Our services</p>
 <h1>Healthcare automation services</h1>
-<p class="lead">Twelve ways CareRoute Automation takes admin work off your team, so your staff spend their time on patients, not paperwork. Start with the one that hurts most; each service works on its own and connects to the others as you grow.</p>
+<p class="lead">Twelve services across five areas of your practice, each designed to take repetitive admin off your team so they can spend their time on patients. Start with the one that hurts most; every service works on its own and connects to the others as you grow.</p>
 {cta_row()}
-{"".join(groups)}
 
-<h2>How every project runs</h2>
+<nav class="jump" aria-label="Services on this page">{jump}</nav>
+
+{groups}
+
+<section class="group" id="process" aria-labelledby="process-h">
+<div class="group-head"><p class="eyebrow">How we work</p><h2 id="process-h">One route for every project</h2><p>Whichever service you start with, the engagement follows the same four steps.</p></div>
 <ol class="steps">
 <li><h3>Discover</h3><p>A free automation audit call. We learn how your practice runs today and where time and revenue leak.</p></li>
 <li><h3>Map the Route</h3><p>We map the patient and task journey step by step and pick the automations with the biggest payoff.</p></li>
 <li><h3>Automate</h3><p>We build, connect and test the workflows with your real tools, then train your team.</p></li>
 <li><h3>Optimize</h3><p>We monitor results, fix what slows down and add the next workflow when you are ready.</p></li>
 </ol>
-
-<h2>Safe and accountable</h2>
+<h3 style="margin-top:28px">Safe and accountable</h3>
 {PRIVACY_NOTE}
+<p>See the <a href="/industries.html">care teams we work with</a>, or read the <a href="/faq.html">FAQ</a> on cost, timelines and data safety.</p>
+</section>
 
-<p>Looking for a service by care setting? See <a href="/industries.html">the industries we serve</a>, or read the <a href="/faq.html">FAQ</a> on cost, timelines and data safety.</p>
-
-{band("Not sure where to start?", "Book a free automation audit. We will look at your current workflows and recommend the two or three automations worth doing first, with no obligation.")}
+{band("Not sure where to start?", "Book a free automation audit. We will look at your current workflows and recommend the two or three automations worth doing first, with a clear quote and no obligation.")}
 </div></main>
 """
     return head(title, desc, path, ld(graph)) + body + tail()
@@ -413,8 +414,7 @@ def patch_industries(s):
         s = pat.sub(lambda m: m.group(1) + svc_links(slugs), s, count=1)
     marker = "<!-- cr-ind-svc -->"
     if marker not in s:
-        add = (f'{marker}<h2>Find the right service</h2><p style="color:var(--muted)">Every service below can be adapted to your care setting.</p>'
-               + svc_links([x["slug"] for x in SERVICES]) + '<p><a href="/services/">Compare all services &rarr;</a></p>\n')
+        add = (f'{marker}<p style="margin-top:28px">Every service can be adapted to your care setting. <a href="/services/">See all our services &rarr;</a></p>\n')
         s = s.replace('<p style="margin-top:40px"><a class="cta"', add + '<p style="margin-top:40px"><a class="cta"', 1)
     return s
 
@@ -425,16 +425,16 @@ FAQ_EXTRA = [
      '<a href="/services/">See all services</a>'),
     ("Can you integrate with our EHR or practice software?",
      "Usually, yes, if the system offers an API, HL7/FHIR interface, exports or an integration tool. We check your specific system during the free audit and tell you honestly what is possible.",
-     '<a href="/services/ehr-emr-integrations">EHR/EMR &amp; System Integrations</a>'),
+     '<a href="/services/#ehr-emr-integrations">EHR/EMR &amp; System Integrations</a>'),
     ("Do you offer an AI receptionist for clinics?",
      "Yes. Our AI voice receptionist and chat answer common questions, book and reschedule appointments, and hand clinical or urgent requests to your staff. It does not give medical advice.",
-     '<a href="/services/ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a>'),
+     '<a href="/services/#ai-voice-receptionist">AI Voice Receptionist &amp; 24/7 Chat</a>'),
     ("Can you help reduce no-shows?",
      "Yes. Automated SMS, WhatsApp and email reminders with one-tap confirm or reschedule, plus waitlist backfill, help keep your calendar full.",
-     '<a href="/services/smart-scheduling-reminders">Smart Scheduling &amp; Reminders</a>'),
+     '<a href="/services/#smart-scheduling-reminders">Smart Scheduling &amp; Reminders</a>'),
     ("Do you work with medical billing companies?",
      "Yes. We automate claim checks, denial follow-up, eligibility checks and reporting for billing teams. We build automation; we do not provide outsourced billing.",
-     '<a href="/services/medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a>'),
+     '<a href="/services/#medical-billing-revenue-cycle">Medical Billing &amp; Revenue Cycle</a>'),
 ]
 
 
@@ -474,7 +474,7 @@ def patch_home(s):
     s = s.replace('href="/services.html"', 'href="/services/"')
     s = s.replace("https://carerouteautomation.io/services.html", SITE + "/services/")
     # desktop nav dropdown
-    if 'class="has-dd"' not in s:
+    if False:
         panel = "".join(f'<a href="{surl(x["slug"])}">{e(x["name"])}</a>' for x in SERVICES)
         s = s.replace('<ul class="nav-links">\n        <li><a href="/services/">Services</a></li>',
                       '<ul class="nav-links">\n        <li class="has-dd"><a href="/services/">Services</a>'
@@ -483,7 +483,7 @@ def patch_home(s):
     s = re.sub(r"/\* cr-home-dd:start \*/.*?/\* cr-home-dd:end \*/\n?", "", s, flags=re.S)
     s = s.replace("</style>", HOME_DD_CSS + "\n</style>", 1)
     # static, crawlable list of service links under the JS grid
-    if 'class="svc-index"' not in s:
+    if False:
         idx = '<ul class="svc-index" aria-label="All services">' + "".join(
             f'<li><a href="{surl(x["slug"])}">{e(x["short"])}</a></li>' for x in SERVICES) + "</ul>"
         s = s.replace('<div class="svc-grid" id="svcGrid"></div>', '<div class="svc-grid" id="svcGrid"></div>\n    ' + idx, 1)
@@ -499,11 +499,11 @@ def patch_home(s):
         s = s.replace("""      <ul>${s.pts.map(p => `<li>${ico("check")}<span>${p}</span></li>`).join("")}</ul>
     </details>""", """      <ul>${s.pts.map(p => `<li>${ico("check")}<span>${p}</span></li>`).join("")}</ul>
     </details>
-    <a class="svc-more" href="/services/${SVC_URL[s.id]}" aria-label="${s.t.replace("&", "&amp;")}: full service details">Full service details ${ico("arrow")}</a>""", 1)
+    <a class="svc-more" href="/services/#${SVC_URL[s.id]}" aria-label="${s.t.replace("&", "&amp;")}: full service details">Full service details ${ico("arrow")}</a>""", 1)
     # footer: add a Services column
     if "<h4>Services</h4>" not in s:
         col = ('<div>\n        <h4>Services</h4>\n        <ul>\n' + "".join(
-            f'          <li><a href="{surl(x["slug"])}">{e(x["short"])}</a></li>\n' for x in SERVICES) + "        </ul>\n      </div>\n      ")
+            f'          <li><a href="/services/#{k}">{e(n)}</a></li>\n' for k, n, _ in CATEGORIES) + "        </ul>\n      </div>\n      ")
         s = s.replace('<div>\n        <h4>Pages</h4>', col + '<div>\n        <h4>Pages</h4>', 1)
     return s
 
@@ -511,8 +511,7 @@ def patch_home(s):
 # ---------------------------------------------------------------- sitemap / llms
 def sitemap():
     rows = [("/", "1.0", "monthly"), ("/services/", "0.9", "monthly")]
-    rows += [(surl(s["slug"]), "0.8", "monthly") for s in SERVICES]
-    rows += [("/industries.html", "0.7", "monthly"), ("/about.html", "0.7", "monthly"), ("/faq.html", "0.7", "monthly"),
+    rows += [("/industries.html", "0.8", "monthly"), ("/about.html", "0.7", "monthly"), ("/faq.html", "0.7", "monthly"),
              ("/contact.html", "0.7", "monthly"), ("/app/", "0.5", "monthly"), ("/privacy.html", "0.3", "yearly")]
     body = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n"
                    for p, pr, c in rows)
@@ -563,7 +562,7 @@ def main():
     globals()["BASE"] = BASE
     write("services/index.html", hub_page().replace("{BASE}", BASE))
     for s in SERVICES:
-        write(f"services/{s['slug']}.html", service_page(s).replace("{BASE}", BASE))
+        write(f"services/{s['slug']}.html", service_redirect(s))
     for fname, active, name in [("about.html", "about", "About"), ("faq.html", "faq", "FAQ"),
                                 ("industries.html", "industries", "Industries"), ("contact.html", "contact", "Contact")]:
         s = patch_subpage(fname, active, name)
